@@ -21,3 +21,15 @@
 **Exercise:** TCP echo + UDP send/receive scripts; ESP32 Wi-Fi + web server; wrong-password and distance tests
 **Result:** Completed
 **Notes:** Predictions missed: IP range (192 vs 10.x), RSSI (-30 vs -36), UDP netstat state, wrong-password status (expected 4, got 6). Ping to ESP32 was ~232 ms due to modem sleep. Status code alone can't diagnose Wi-Fi failures. Checkpoint Q3 and Q5 answers still to confirm.
+### Session B2 — 13 Dec 2026
+**Topic:** HTTP and JSON: ESP32 server + Flask (Track B, connected embedded)
+**Covered:**
+- HTTP request/response anatomy (method, path, headers, status codes, body), statelessness, JSON and why NaN cannot be represented
+- ESP32 WebServer serving /data with DHT11 readings built with ArduinoJson
+- Postman: environments, collections, GET and POST tests, response-time breakdown, exported collection
+- Python polling client (requests) and Flask receiver
+- ESP32 push with HTTPClient and a non-blocking millis() timer
+- Failure handling: isnan -> 503 on /data, skipped push, Flask validation -> 400
+**Exercise:** pull and push between the ESP32 (192.168.1.35) and the laptop (192.168.1.7:5000); break-it with the DHT11 data wire unplugged
+**Result:** Completed (about 5 h, [HW])
+**Notes:** Disabling modem sleep cut response time from 488 ms to about 26 ms (TCP handshake 392 ms -> 7 ms); hypothesis supported by a before/after test, not proven. A failed DHT11 read became null with a 200 (silent failure) until the fix. Failures looked different per cause: ConnectTimeoutError (ESP32 down), -1 refused (Flask down), 503 and 400 (validation). Open items: how a node avoids losing readings while the server is down (buffering, MQTT QoS; B3-B5), and the claim that push saves power is untested (B8).

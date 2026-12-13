@@ -13,7 +13,7 @@ Mode key: `[HW]` real hardware, `[SIM]` simulation, `[HW+SIM]` both, `[LAPTOP]` 
 | 1 | A1 | Phasors, complex impedance, RC low-pass | [SIM] | [x] | 26 Nov 2026 | lp and hp filters |
 | 2 | B1 | Networking basics + ESP32 on Wi-Fi | [HW] | [x] | | |
 | 3 | A2 | Bode plots, build and measure the RC filter | [HW+SIM] | [ ] | | |
-| 4 | B2 | HTTP and JSON: ESP32 server + Flask | [HW] | [ ] | | |
+| 4 | B2 | HTTP and JSON: ESP32 server + Flask | [HW] | [ x]  | 13 DEC 2026 | open: node-side buffering|
 | 5 | A3 | BJT biasing, voltage-divider bias | [HW+SIM] | [ ] | | |
 | 6 | B3 | MQTT concepts + Mosquitto + MQTT Explorer | [LAPTOP] | [ ] | | |
 | 7 | A4 | Common-emitter amplifier | [HW+SIM] | [ ] | | |

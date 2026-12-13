@@ -53,6 +53,19 @@ Hypothesis supported by the before/after test: ESP32 modem sleep delayed the rep
 ![Response time breakdown](notes/postman-timing.png)
 ## Prediction vs result: why they differ
 ## Break-it experiment
+### DHT11 data wire unplugged (before the fix)
+
+| Where | What happened |
+|---|---|
+| Firmware variable | `t` and `h` become NaN (the DHT library's failure signal) |
+| ESP32 push (serial) | `POST {"t":null,"h":null} -> 200` |
+| Flask | accepted it with 200 (valid JSON, no validation) |
+| GET /data in browser | (your exact body) |
+| poll.py output | (what it printed) |
+
+Prediction: failed read shows as NaN. Result: NaN inside the firmware, but `null` in the JSON, because JSON cannot represent NaN and ArduinoJson writes null instead.
+
+Lesson: a failed sensor read produced a silent failure. Every layer returned success while the data was meaningless.
 ## What broke and how I fixed it
 ## One thing I can now explain without notes
 ## Files in this folder
