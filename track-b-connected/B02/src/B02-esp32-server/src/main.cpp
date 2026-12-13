@@ -40,6 +40,7 @@ void setup() {
     delay(500);
     Serial.print(".");
   }
+  WiFi.setSleep(false);
   Serial.println();
   Serial.print("IP: ");
   Serial.println(WiFi.localIP());

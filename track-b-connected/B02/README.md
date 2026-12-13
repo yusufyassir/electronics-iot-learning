@@ -14,8 +14,43 @@ Verification level: [HW]
 |---|---|---|---|
 | ESP32 | 192.168.1.35 | 80 | HTTP |
 | Laptop | 192.168.1.7 | - | - |
-## Result
 
+|esp|dht11|
+|---|---|
+|3v3|vcc|
+|GND|GND|
+|GPIO4|Data|
+## Result
+| Quantity | Predicted | Measured |
+|---|---|---|
+| Temperature (room) | 25 °C | 21 °C |
+| Humidity (baseline) | 30 % | 77 % |
+| Humidity (peak after breath) | - | 89 % |
+| Recovery time to baseline | - | not timed (took a few minutes) |
+### Postman (GET tests)
+
+Environment `Home` (variable `espip` = ESP32 IP), collection `B02 ESP32` with two saved requests: `get data` and `get banana`.
+
+| Request | Status | Notes |
+|---|---|---|
+| GET /data | 200 OK | JSON body, 17 B body + 90 B headers = 107 B total |
+| GET /banana | 404 Not Found | Matches prediction 2 |
+
+Request headers Postman sent that Chrome did not: `Postman-Token`, `User-Agent: PostmanRuntime/...`, `Accept: */*`.
+
+#### Response time breakdown (before vs after `WiFi.setSleep(false)`)
+
+| Phase | Before | After |
+|---|---|---|
+| TCP handshake | 392 ms |7|
+| Waiting (TTFB) | 91 ms |17.28|
+| Download | 2 ms |0.75|
+| **Total** | **488 ms** | **26 ms** |
+
+Hypothesis supported by the before/after test: ESP32 modem sleep delayed the reply to the connection request. Trade-off: the radio stays awake, so average current is higher (quantified in B8).
+
+![Postman GET data](notes/postman-get-data.png)
+![Response time breakdown](notes/postman-timing.png)
 ## Prediction vs result: why they differ
 ## Break-it experiment
 ## What broke and how I fixed it
