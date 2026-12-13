@@ -1,0 +1,15 @@
+LTspice 26.2.1 for Windows
+Circuit: D:\electronics-iot-learning\track-a-analog\A02\sim\A02-rc-lowpass.net
+Start Time: Sun Dec 13 09:59:00 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+D:\electronics-iot-learning\track-a-analog\A02\sim\A02-rc-lowpass.net
+
+Total elapsed time: 0.057 seconds.

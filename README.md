@@ -11,7 +11,7 @@ Mode key: `[HW]` real hardware, `[SIM]` simulation, `[HW+SIM]` both, `[LAPTOP]` 
 |---|---|---|---|---|---|---|
 | 0 | S0 | Organization and overview | [LAPTOP] | [x] | 22 Nov 2026 | ESP32 on COM7 (CP2102) |
 | 1 | A1 | Phasors, complex impedance, RC low-pass | [SIM] | [x] | 26 Nov 2026 | lp and hp filters |
-| 2 | B1 | Networking basics + ESP32 on Wi-Fi | [HW] | [ ] | | |
+| 2 | B1 | Networking basics + ESP32 on Wi-Fi | [HW] | [x] | | |
 | 3 | A2 | Bode plots, build and measure the RC filter | [HW+SIM] | [ ] | | |
 | 4 | B2 | HTTP and JSON: ESP32 server + Flask | [HW] | [ ] | | |
 | 5 | A3 | BJT biasing, voltage-divider bias | [HW+SIM] | [ ] | | |
