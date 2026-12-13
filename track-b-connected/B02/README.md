@@ -12,8 +12,8 @@ Verification level: [HW]
 ## Setup
 | Device | IP address | Port | Protocol |
 |---|---|---|---|
-| ESP32 | 192.168.1.35 | 80 | HTTP |
-| Laptop | 192.168.1.7 | - | - |
+| ESP32 (web server) | 192.168.1.35 | 80 | HTTP |
+| Laptop (Flask server) | 192.168.1.7 | 5000 | HTTP |
 
 |esp|dht11|
 |---|---|
