@@ -1,8 +1,13 @@
 #include <Arduino.h>
 #include <WiFi.h>
 #include <WebServer.h>
+#include <DHT.h>
+#include <ArduinoJson.h>
 #include "secrets.h"
 
+#define DHT_PIN 4
+
+DHT dht(DHT_PIN, DHT11);
 WebServer server(80);
 
 void handleRoot() {
@@ -10,7 +15,16 @@ void handleRoot() {
 }
 
 void handleData() {
-  server.send(200, "application/json", "{\"t\":24.5,\"h\":41}");
+  float t = dht.readTemperature();
+  float h = dht.readHumidity();
+
+  JsonDocument doc;
+  doc["t"] = t;
+  doc["h"] = h;
+
+  String body;
+  serializeJson(doc, body);
+  server.send(200, "application/json", body);
 }
 
 void handleNotFound() {
@@ -19,6 +33,8 @@ void handleNotFound() {
 
 void setup() {
   Serial.begin(115200);
+  dht.begin();
+
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);

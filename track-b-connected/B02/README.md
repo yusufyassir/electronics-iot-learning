@@ -10,7 +10,12 @@ Verification level: [HW]
     if there is a unkown it will return a 404
     for push the laptop ip is needed and for pull the esp ip is needed
 ## Setup
+| Device | IP address | Port | Protocol |
+|---|---|---|---|
+| ESP32 | 192.168.1.35 | 80 | HTTP |
+| Laptop | 192.168.1.7 | - | - |
 ## Result
+
 ## Prediction vs result: why they differ
 ## Break-it experiment
 ## What broke and how I fixed it
