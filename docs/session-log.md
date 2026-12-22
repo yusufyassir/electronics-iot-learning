@@ -39,3 +39,9 @@
 **Exercise:** Design, simulate and build a divider-biased 2N2222 at 12 V
 **Result:** Completed
 **Notes:** Measured close to predictions; Q2 swap moved Vc under 1%. Revisit: divider fixes base voltage (not current); R_E stabilises Ic.
+### Session B3 — 22 Dec 2026
+**Topic:** MQTT concepts + Mosquitto in Docker (Track B)
+**Covered:** WSL 2 and Docker setup, images and containers, Compose, pub/sub, retained messages, wildcards, LWT, QoS 0/1/2, persistence
+**Exercise:** Run a local broker and test MQTT behaviour with MQTT Explorer and the Mosquitto clients
+**Result:** Completed [LAPTOP]
+**Notes:** WSL 2 needed a reboot before it would start. QoS replies: 0/1/2. Review: broker decoupling, retained message behaviour. Open from B2: handling readings when the server is down (continue in B4/B5). A2 hardware half still pending.
