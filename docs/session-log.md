@@ -33,3 +33,9 @@
 **Exercise:** pull and push between the ESP32 (192.168.1.35) and the laptop (192.168.1.7:5000); break-it with the DHT11 data wire unplugged
 **Result:** Completed (about 5 h, [HW])
 **Notes:** Disabling modem sleep cut response time from 488 ms to about 26 ms (TCP handshake 392 ms -> 7 ms); hypothesis supported by a before/after test, not proven. A failed DHT11 read became null with a 200 (silent failure) until the fix. Failures looked different per cause: ConnectTimeoutError (ESP32 down), -1 refused (Flask down), 503 and 400 (validation). Open items: how a node avoids losing readings while the server is down (buffering, MQTT QoS; B3-B5), and the claim that push saves power is untested (B8).
+### Session A3 — 22 Dec 2026
+**Topic:** BJT biasing and Q-point (Track A, analog)
+**Covered:** Load line, divider vs fixed bias, Thévenin loading, R_E feedback, LTspice .op and .step
+**Exercise:** Design, simulate and build a divider-biased 2N2222 at 12 V
+**Result:** Completed
+**Notes:** Measured close to predictions; Q2 swap moved Vc under 1%. Revisit: divider fixes base voltage (not current); R_E stabilises Ic.
